@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tourist-photo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tourist-photo
+  template:
+    metadata:
+      labels:
+        app: tourist-photo
+    spec:
+      containers:
+      - name: app
+        image: tourist-photo-app
+        ports:
+        - containerPort: 5000
